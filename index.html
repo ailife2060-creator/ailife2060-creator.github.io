@@ -351,7 +351,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
 }
 
 /* 실무 AI 쇼츠 — Plain Ops Workflow Note 02 (on-site 9:16 video) */
-.aishorts{background:var(--bg2);border-bottom:1px solid var(--line)}
+.aishorts{background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden}
 .aishorts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center;margin-top:44px}
 .aishorts-info{min-width:0}
 .aishorts-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
@@ -375,6 +375,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
 @media (max-width:920px){
   .aishorts-grid{grid-template-columns:1fr;gap:36px}
   .aishorts-stage{order:-1;width:min(340px,100%)}
+  .aishorts-stage::before{inset:8% -6%}
   .aishorts-points li{padding:15px 16px}
 }
 
