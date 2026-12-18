@@ -442,6 +442,104 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 }
 
+
+/* ===== motion upgrade: kinetic type + scene cuts (2026-12-18) =====
+   Ideas adapted in plain CSS/JS: motion-reel kinetic typography and
+   full-bleed colour cuts, HyperFrames/Remotion-style scene transitions,
+   promo-video scene/chapter composition. No external code installed. */
+.hero-bg{animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.055) translateY(-1.2%)}}
+.kline{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.kline>span{display:block;transform:translateY(112%);animation:klineUp .95s cubic-bezier(.19,1,.22,1) forwards}
+.kline:nth-child(2)>span{animation-delay:.14s}
+@keyframes klineUp{to{transform:translateY(0)}}
+.hero h1 .hl{background:linear-gradient(100deg,var(--orange) 20%,var(--orange2) 45%,var(--orange) 70%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hlSweep 5.5s ease-in-out 1.1s infinite}
+@keyframes hlSweep{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.hero-badge,.hero-sub,.rotator-line,.hero-ctas,.stats{animation:heroFade .9s ease both}
+.hero-sub{animation-delay:.32s}.rotator-line{animation-delay:.44s}
+.hero-ctas{animation-delay:.56s}.stats{animation-delay:.68s}
+@keyframes heroFade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* full-bleed colour cut between scenes */
+.scene-cut{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(115deg,#c7430d 0%,var(--orange) 52%,#ff8a3d 100%);
+  padding:clamp(56px,9vw,104px) 0}
+.scene-cut::before{content:"";position:absolute;inset:-40% -10%;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.055) 0 2px,transparent 2px 90px);
+  animation:cutDrift 26s linear infinite;pointer-events:none}
+@keyframes cutDrift{to{transform:translateX(90px)}}
+.scene-cut .wrap{position:relative;z-index:1}
+.scene-kicker{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:0 0 18px}
+.cut-phrases{position:relative;min-height:clamp(118px,19vw,196px)}
+.cut-phrase{position:absolute;inset:0;margin:0;font-weight:900;letter-spacing:-.03em;
+  font-size:clamp(46px,9vw,104px);line-height:1.04;opacity:0;transform:translateY(34px);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.19,1,.22,1);pointer-events:none}
+.cut-phrase.on{opacity:1;transform:none;pointer-events:auto}
+.cut-phrase .thin{display:block;font-weight:650;color:rgba(255,255,255,.78);
+  font-size:.42em;letter-spacing:-.01em;margin-top:.18em}
+.cut-foot{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:30px}
+.cut-ticks{display:flex;gap:8px}
+.cut-tick{width:44px;height:26px;border:0;background:transparent;cursor:pointer;padding:10px 0;position:relative}
+.cut-tick::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;
+  border-radius:99px;background:rgba(255,255,255,.35);transition:background .3s}
+.cut-tick[aria-pressed=true]::before{background:#fff}
+.cut-tick:focus-visible,.scene-rail a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cut-links{display:flex;gap:18px;flex-wrap:wrap;font-weight:850;font-size:15.5px}
+.cut-links a{color:#fff;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.55);padding-bottom:2px}
+.cut-links a:hover{border-bottom-color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* scene-by-scene reveal choreography (only when JS confirms motion is OK) */
+body.motion-ok .reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .75s ease,transform .85s cubic-bezier(.19,1,.22,1);transition-delay:var(--d,0s)}
+body.motion-ok .reveal.in{opacity:1;transform:none}
+body.motion-ok .eyebrow.reveal{transform:translateX(-18px)}
+body.motion-ok .eyebrow.reveal.in{transform:none}
+.news-card,.ai,.prod,.value{transition:transform .25s ease,border-color .25s ease}
+.news-card:hover,.ai:hover,.prod:hover{transform:translateY(-5px)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.phone{animation:phoneFloat 7s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* chapter rail, like video scene markers (desktop only) */
+.scene-rail{display:none}
+@media (min-width:1180px){
+  .scene-rail{display:flex;flex-direction:column;gap:6px;position:fixed;right:22px;top:50%;
+    transform:translateY(-50%);z-index:60}
+  .scene-rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;
+    color:var(--faint);font-size:12.5px;font-weight:800;padding:5px 0;min-height:26px}
+  .scene-rail .rail-label{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;
+    background:rgba(7,11,22,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:#d6deee}
+  .scene-rail a:hover .rail-label,.scene-rail a.active .rail-label{opacity:1;transform:none}
+  .scene-rail .rail-dot{flex:none;width:9px;height:9px;border-radius:50%;
+    border:2px solid var(--faint);transition:background .25s,border-color .25s,transform .25s}
+  .scene-rail a.active{color:var(--orange2)}
+  .scene-rail a.active .rail-dot{background:var(--orange);border-color:var(--orange);transform:scale(1.35)}
+}
+
+/* closing scene: full-bleed colour cut */
+.final{background:radial-gradient(110% 130% at 50% 0%,#3a1c0a 0%,#171126 55%,var(--bg) 100%)!important;
+  border-top:1px solid rgba(255,178,94,.35)!important;overflow:hidden;position:relative}
+.final h2{font-size:clamp(36px,6vw,66px)}
+.final .btn-primary{background:#fff;color:#14100c;box-shadow:0 14px 38px rgba(0,0,0,.35)}
+.final .btn-primary:hover{background:#ffe3c9}
+
+@media (max-width:640px){
+  .cut-phrases{min-height:132px}
+  .scene-cut{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg,.kline>span,.hero h1 .hl,.hero-badge,.hero-sub,.rotator-line,.hero-ctas,.stats,
+  .scene-cut::before,.phone{animation:none!important}
+  .kline>span{transform:none}
+  .hero h1 .hl{color:var(--orange);background:none;-webkit-background-clip:initial}
+  body.motion-ok .reveal{opacity:1;transform:none;transition:none}
+  .cut-phrase{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -471,7 +569,7 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div class="hero-badge"><span class="dot"></span>브런치 작가 David Han · 연재 중 · AI × 조직 × 사람의 문제</div>
-    <h1>AI에게 답을 묻기 전에,<br><span class="hl">문제를 다시 보라.</span></h1>
+    <h1><span class="kline"><span>AI에게 답을 묻기 전에,</span></span><span class="kline"><span><span class="hl">문제를 다시 보라.</span></span></span></h1>
     <p class="hero-sub">답은 넘쳐나는데 왜 문제는 그대로일까요. <b>인사·조직 현장</b>에서 확인한 한 가지 — AI는 잘못된 문제를 더 빠르고 더 그럴듯하게 풀어냅니다. 그래서 질문이 먼저입니다.</p>
     <p class="rotator-line">오늘의 질문 — <span class="q" id="rotator">우리는 정말 올바른 문제를 풀고 있는가?</span><span class="caret" aria-hidden="true"></span></p>
     <div class="hero-ctas">
@@ -485,6 +583,31 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
     </div>
   </div>
 </header>
+
+
+<!-- 장면 전환: 풀블리드 컬러 컷 -->
+<div class="scene-cut" id="sceneCut">
+  <div class="wrap">
+    <p class="scene-kicker">Scene 01 — 질문이 먼저다</p>
+    <p class="sr-only">답보다 질문, 속도보다 방향, 도구보다 문제.</p>
+    <div class="cut-phrases" aria-hidden="true">
+      <p class="cut-phrase on">답보다, 질문.<span class="thin">AI에게 묻기 전에 문제를 다시 봅니다</span></p>
+      <p class="cut-phrase">속도보다, 방향.<span class="thin">빠른 답보다 올바른 문제가 먼저입니다</span></p>
+      <p class="cut-phrase">도구보다, 문제.<span class="thin">어떤 AI인가보다 무엇을 물을 것인가</span></p>
+    </div>
+    <div class="cut-foot">
+      <div class="cut-ticks" role="group" aria-label="장면 문구 선택">
+        <button class="cut-tick" type="button" data-cut="0" aria-pressed="true" aria-label="답보다 질문"></button>
+        <button class="cut-tick" type="button" data-cut="1" aria-pressed="false" aria-label="속도보다 방향"></button>
+        <button class="cut-tick" type="button" data-cut="2" aria-pressed="false" aria-label="도구보다 문제"></button>
+      </div>
+      <div class="cut-links">
+        <a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">brunch.co.kr/@a2424c82fc944a6</a>
+        <a href="https://aiwithkorea.com" target="_blank" rel="noopener">aiwithkorea.com</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
 
@@ -1626,5 +1749,93 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
 
 })();
 </script>
+
+<nav class="scene-rail" aria-label="홈페이지 장면 이동">
+  <a href="#top" data-scene="top"><span class="rail-label">01 질문</span><span class="rail-dot"></span></a>
+  <a href="#news" data-scene="news"><span class="rail-label">02 AI 소식</span><span class="rail-dot"></span></a>
+  <a href="#tool" data-scene="tool"><span class="rail-label">03 문제 진단</span><span class="rail-dot"></span></a>
+  <a href="#framework" data-scene="framework"><span class="rail-label">04 프레임워크</span><span class="rail-dot"></span></a>
+  <a href="#series" data-scene="series"><span class="rail-label">05 대표 연재</span><span class="rail-dot"></span></a>
+  <a href="#shorts" data-scene="shorts"><span class="rail-label">06 오늘의 쇼츠</span><span class="rail-dot"></span></a>
+  <a href="#connect" data-scene="connect"><span class="rail-label">07 연동 허브</span><span class="rail-dot"></span></a>
+  <a href="#programs" data-scene="programs"><span class="rail-label">08 강의·자문</span><span class="rail-dot"></span></a>
+  <a href="#products" data-scene="products"><span class="rail-label">09 책·자료</span><span class="rail-dot"></span></a>
+  <a href="#about" data-scene="about"><span class="rail-label">10 작가 소개</span><span class="rail-dot"></span></a>
+</nav>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced) document.body.classList.add('motion-ok');
+
+  /* staggered reveal within each scene */
+  document.querySelectorAll('section, header').forEach(function(sec){
+    var items = sec.querySelectorAll('.reveal');
+    items.forEach(function(el, i){
+      el.style.setProperty('--d', Math.min(i, 6) * 0.07 + 's');
+    });
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* colour-cut phrase rotation */
+  var phrases = document.querySelectorAll('.cut-phrase');
+  var ticks = document.querySelectorAll('.cut-tick');
+  var cut = document.getElementById('sceneCut');
+  var idx = 0, timer = null;
+  function show(n){
+    idx = (n + phrases.length) % phrases.length;
+    phrases.forEach(function(el, i){ el.classList.toggle('on', i === idx); });
+    ticks.forEach(function(el, i){ el.setAttribute('aria-pressed', i === idx ? 'true' : 'false'); });
+  }
+  function play(){
+    if(reduced || timer || phrases.length < 2) return;
+    timer = setInterval(function(){ if(!document.hidden) show(idx + 1); }, 3400);
+  }
+  function pause(){ if(timer){ clearInterval(timer); timer = null; } }
+  ticks.forEach(function(el){
+    el.addEventListener('click', function(){ show(parseInt(el.dataset.cut, 10)); pause(); play(); });
+  });
+  if(cut){
+    cut.addEventListener('mouseenter', pause);
+    cut.addEventListener('mouseleave', play);
+    cut.addEventListener('focusin', pause);
+    cut.addEventListener('focusout', play);
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ en.isIntersecting ? play() : pause(); });
+      }, {threshold:.25}).observe(cut);
+    } else { play(); }
+  }
+
+  /* chapter rail: highlight the scene in view */
+  var railLinks = document.querySelectorAll('.scene-rail a');
+  if(railLinks.length && 'IntersectionObserver' in window){
+    var byId = {};
+    railLinks.forEach(function(a){ byId[a.dataset.scene] = a; });
+    var railIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && byId[en.target.id]){
+          railLinks.forEach(function(a){ a.classList.remove('active'); });
+          byId[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-42% 0px -52% 0px'});
+    Object.keys(byId).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) railIO.observe(el);
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
