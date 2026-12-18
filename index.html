@@ -42,7 +42,7 @@ h2{font-size:clamp(30px,4.6vw,50px);line-height:1.18;letter-spacing:-.02em;margi
 .btn-ghost:hover{border-color:rgba(255,255,255,.45)}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,22,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav:not(.scene-rail){position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,22,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1180px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:18px;letter-spacing:-.01em}
 .logo-mark{width:36px;height:36px;border-radius:11px;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900}
