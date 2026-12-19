@@ -350,9 +350,11 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
   .shorts-slot{padding:28px 22px}
 }
 
-/* 실무 AI 쇼츠 — Plain Ops Workflow Note 02 (on-site 9:16 video) */
+/* 실무 AI 쇼츠 — Plain Ops Workflow Note (on-site 9:16 video) */
 .aishorts{background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden}
-.aishorts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center;margin-top:44px}
+.aishorts-list{display:grid;gap:72px;margin-top:44px}
+.aishorts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center}
+.aishorts-grid + .aishorts-grid{padding-top:72px;border-top:1px solid var(--line)}
 .aishorts-info{min-width:0}
 .aishorts-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .aishorts-badge{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:900;font-size:13px;letter-spacing:.04em;padding:7px 14px;border-radius:999px}
@@ -373,7 +375,9 @@ footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44p
 .aishorts-caption{margin:18px 4px 0;text-align:center;color:var(--faint);font-size:14px;font-weight:700}
 .aishorts-caption a{color:var(--orange2);text-decoration:none;font-weight:850}
 @media (max-width:920px){
+  .aishorts-list{gap:48px}
   .aishorts-grid{grid-template-columns:1fr;gap:36px}
+  .aishorts-grid + .aishorts-grid{padding-top:48px}
   .aishorts-stage{order:-1;width:min(340px,100%)}
   .aishorts-stage::before{inset:8% -6%}
   .aishorts-points li{padding:15px 16px}
@@ -941,42 +945,78 @@ body.motion-ok .eyebrow.reveal.in{transform:none}
   </div>
 </section>
 
-<!-- 실무 AI 쇼츠 — Plain Ops Workflow Note 02. 홈페이지에서 바로 재생되는 9:16 세로 영상.
-     영상을 버꿀 때는 videos/ 폴더의 mp4·poster 파일과 아래 video/source 경로를 함께 교체합니다. -->
+<!-- 실무 AI 쇼츠 — Plain Ops Workflow Note. 홈페이지에서 바로 재생되는 9:16 세로 영상(01 웹툰 · 02 문제 정의).
+     영상을 바꿀 때는 videos/ 폴더의 mp4·poster 파일과 아래 video/source 경로를 함께 교체합니다. -->
 <section id="aishorts" class="aishorts">
   <div class="wrap">
-    <div class="eyebrow reveal">실무 AI 쇼츠 · Plain Ops Workflow Note 02</div>
-    <h2 class="reveal">AI에게 묻기 전,<br>문제 정의 3단계</h2>
-    <p class="lead reveal">감으로 문제를 풀면 해결책도 감에 기댑니다. AI에게 일을 맡기기 전에, 33초 세로 영상으로 문제 정의 3단계를 먼저 확인해 보세요.</p>
+    <div class="eyebrow reveal">실무 AI 쇼츠 · Plain Ops Workflow Note</div>
+    <h2 class="reveal">짧은 영상으로 익히는<br>실무 AI 작업 노트</h2>
+    <p class="lead reveal">Plain Ops의 실무 가이드 가운데 바로 따라 할 수 있는 내용을 9:16 세로 영상으로 담았습니다. 영상에서 다룬 핵심 단계는 각 카드 아래에 그대로 정리해 두었습니다.</p>
 
-    <div class="aishorts-grid">
+    <div class="aishorts-list">
+      <!-- 실무 AI 쇼츠 01 · 밝은 정보형 웹툰 (BGM 전용, 0:57) -->
+      <article class="aishorts-grid" id="aishorts-01">
       <div class="aishorts-info reveal">
         <div class="aishorts-meta">
-          <span class="aishorts-badge">▶ 실무 AI 쇼츠 02</span>
-          <span class="aishorts-note">WORKFLOW NOTE — 02 · 0:33</span>
+          <span class="aishorts-badge">▶ 실무 AI 쇼츠 01 · 웹툰</span>
+          <span class="aishorts-note">WORKFLOW NOTE — 01 · 0:57</span>
         </div>
-        <h3 class="aishorts-title" id="aishortsTitle">아직도 감으로 문제 푸세요? <span class="sep">|</span> AI에게 묻기 전 문제 정의 3단계</h3>
-        <p class="aishorts-desc">증상과 원인을 나누고, AI의 첫 답을 가설로 두고, 진짜 문제를 한 문장으로 정의합니다. 영상에서 말한 세 단계를 아래에 그대로 정리했습니다.</p>
+        <h3 class="aishorts-title" id="aishortsTitle1">엑셀, 그냥 AI에 넣으면 안 됩니다 <span class="sep">|</span> 넘기기 전 5분, 세 가지만</h3>
+        <p class="aishorts-desc">합계 행 하나가 월평균을 두 배로 만듭니다. 엑셀 데이터를 AI에게 넘기기 전에 모양 정리 2분, 뜻 붙이기 2분, 질문 좁히기 1분 — 세 가지만 하면 됩니다. 받은 답은 행 수·총합·한 줄 손 계산으로 꼭 검증하세요.</p>
         <ul class="aishorts-points">
-          <li><b>01</b><div><strong>증상과 원인을 나누세요</strong><span>현재 상황, 시도한 해결책, 안 되는 이유 — 세 칸이면 됩니다.</span></div></li>
-          <li><b>02</b><div><strong>AI의 첫 답을 결론으로 받지 마세요</strong><span>AI가 찾은 원인은 가설입니다. “왜 그런가요?”를 세 번 더 물으세요.</span></div></li>
-          <li><b>03</b><div><strong>진짜 문제를 한 문장으로 정의하세요</strong><span>당연하게 여긴 것을 의심하는 질문도 함께 붙이세요.</span></div></li>
+          <li><b>01</b><div><strong>모양 정리 · 2분</strong><span>합계·소계 행은 삭제, 셀 병합은 풀기, 단위와 날짜를 통일하고 빈칸은 ‘결측’으로 둡니다.</span></div></li>
+          <li><b>02</b><div><strong>뜻 붙이기 · 2분</strong><span>열 설명 세 줄 — 금액 = 부가세 제외 천 원 단위, 일자 = 입금일 기준, 상태 = ‘확정’만 유효.</span></div></li>
+          <li><b>03</b><div><strong>질문 좁히기 · 1분</strong><span>“원하는 것 3가지 + 사용한 행 수. 원본에 없는 숫자는 만들지 말 것.”</span></div></li>
+          <li><b>04</b><div><strong>받은 뒤 검증 · 2분</strong><span>행 수 대조, 총합 역산, 한 줄 손 계산 — 그리고 양 끝 극단값(0원·10억)까지 확인.</span></div></li>
         </ul>
         <div class="aishorts-actions">
-          <a class="btn btn-primary" href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">브런치에서 전체 가이드 보기 →</a>
-          <a class="btn btn-ghost" href="videos/pickit-02-v2.mp4" target="_blank" rel="noopener">영상만 크게 보기</a>
+          <a class="btn btn-primary" href="https://brunch.co.kr/@a2424c82fc944a6/298" target="_blank" rel="noopener">브런치에서 전체 가이드 보기 →</a>
+          <a class="btn btn-ghost" href="videos/webtoon-info-01-v2.mp4" target="_blank" rel="noopener">영상만 크게 보기</a>
         </div>
       </div>
 
       <div class="aishorts-stage reveal">
         <div class="aishorts-frame">
-          <video controls playsinline preload="metadata" poster="videos/pickit-02-v2-cover.png" width="1080" height="1920" aria-label="아직도 감으로 문제 푸세요? | AI에게 묻기 전 문제 정의 3단계 — 실무 AI 쇼츠 02">
-            <source src="videos/pickit-02-v2.mp4" type="video/mp4">
-            브라우저가 동영상을 지원하지 않습니다. <a href="videos/pickit-02-v2.mp4">영상 보기</a>
+          <video controls playsinline preload="metadata" poster="videos/webtoon-info-01-v2-cover.png" width="1080" height="1920" aria-label="엑셀, 그냥 AI에 넣으면 안 됩니다 | 넘기기 전 5분, 세 가지만 — 실무 AI 쇼츠 01">
+            <source src="videos/webtoon-info-01-v2.mp4" type="video/mp4">
+            브라우저가 동영상을 지원하지 않습니다. <a href="videos/webtoon-info-01-v2.mp4">영상 보기</a>
           </video>
         </div>
-        <p class="aishorts-caption">실무 AI 쇼츠 02 · <a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Plain Ops 브런치</a>에서 전체 가이드 보기</p>
+        <p class="aishorts-caption">실무 AI 쇼츠 01 · <a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Plain Ops 브런치</a>에서 전체 가이드 보기</p>
       </div>
+      </article>
+
+      <!-- 실무 AI 쇼츠 02 · 문제 정의 3단계 (0:33) -->
+      <article class="aishorts-grid" id="aishorts-02">
+        <div class="aishorts-info reveal">
+          <div class="aishorts-meta">
+            <span class="aishorts-badge">▶ 실무 AI 쇼츠 02</span>
+            <span class="aishorts-note">WORKFLOW NOTE — 02 · 0:33</span>
+          </div>
+          <h3 class="aishorts-title" id="aishortsTitle">아직도 감으로 문제 푸세요? <span class="sep">|</span> AI에게 묻기 전 문제 정의 3단계</h3>
+          <p class="aishorts-desc">증상과 원인을 나누고, AI의 첫 답을 가설로 두고, 진짜 문제를 한 문장으로 정의합니다. 영상에서 말한 세 단계를 아래에 그대로 정리했습니다.</p>
+          <ul class="aishorts-points">
+            <li><b>01</b><div><strong>증상과 원인을 나누세요</strong><span>현재 상황, 시도한 해결책, 안 되는 이유 — 세 칸이면 됩니다.</span></div></li>
+            <li><b>02</b><div><strong>AI의 첫 답을 결론으로 받지 마세요</strong><span>AI가 찾은 원인은 가설입니다. “왜 그런가요?”를 세 번 더 물으세요.</span></div></li>
+            <li><b>03</b><div><strong>진짜 문제를 한 문장으로 정의하세요</strong><span>당연하게 여긴 것을 의심하는 질문도 함께 붙이세요.</span></div></li>
+          </ul>
+          <div class="aishorts-actions">
+            <a class="btn btn-primary" href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">브런치에서 전체 가이드 보기 →</a>
+            <a class="btn btn-ghost" href="videos/pickit-02-v2.mp4" target="_blank" rel="noopener">영상만 크게 보기</a>
+          </div>
+        </div>
+
+        <div class="aishorts-stage reveal">
+          <div class="aishorts-frame">
+            <video controls playsinline preload="metadata" poster="videos/pickit-02-v2-cover.png" width="1080" height="1920" aria-label="아직도 감으로 문제 푸세요? | AI에게 묻기 전 문제 정의 3단계 — 실무 AI 쇼츠 02">
+              <source src="videos/pickit-02-v2.mp4" type="video/mp4">
+              브라우저가 동영상을 지원하지 않습니다. <a href="videos/pickit-02-v2.mp4">영상 보기</a>
+            </video>
+          </div>
+          <p class="aishorts-caption">실무 AI 쇼츠 02 · <a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Plain Ops 브런치</a>에서 전체 가이드 보기</p>
+        </div>
+
+      </article>
     </div>
   </div>
 </section>
