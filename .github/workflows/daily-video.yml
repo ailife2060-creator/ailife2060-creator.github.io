@@ -1,0 +1,117 @@
+name: 오늘의 영상 갱신 (매일 06:00 KST)
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # 05:30 KST
+    - cron: "5 21 * * *"    # 06:05 KST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 오늘의 영상 데이터 작성
+        run: |
+          mkdir -p data
+          cat > /tmp/update-today-video.mjs <<'SCRIPT'
+          // 매일 오전 6시(KST) 홈페이지 최상단 영상 데이터 갱신 스크립트
+          // - 유튜브 채널 RSS(최근 15편)를 읽어 data/today-video.json 작성
+          // - 규칙: "가장 최근 오전 6시(KST) 이전에 올라온 영상 중 최신 1편" = 오늘의 영상
+          // - 외부 패키지 없음(Node 20+ 내장 fetch 사용)
+
+          import { writeFile, readFile } from "node:fs/promises";
+
+          const CHANNEL_ID = process.env.CHANNEL_ID || "UC0Xn4uMux_vnHhVaCkKnYBQ";
+          const OUT = process.env.OUT || "data/today-video.json";
+          const SWAP_HOUR_KST = 6;
+          const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+
+          // 가장 최근 오전 6시(KST) 시각(UTC Date) 계산
+          export function lastSwapTime(now = new Date()) {
+            const kst = new Date(now.getTime() + KST_OFFSET_MS);
+            const y = kst.getUTCFullYear(), m = kst.getUTCMonth(), d = kst.getUTCDate();
+            let swap = Date.UTC(y, m, d, SWAP_HOUR_KST) - KST_OFFSET_MS;
+            if (now.getTime() < swap) swap -= 24 * 60 * 60 * 1000;
+            return new Date(swap);
+          }
+
+          const decode = (s) =>
+            s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+             .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+          export function parseFeed(xml) {
+            const entries = [];
+            for (const m of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+              const e = m[1];
+              const pick = (re) => (e.match(re) || [])[1] || "";
+              const id = pick(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+              if (!/^[A-Za-z0-9_-]{11}$/.test(id)) continue; // 형식이 다른 ID는 버림
+              entries.push({
+                id,
+                title: decode(pick(/<title>([^<]*)<\/title>/)).trim(),
+                published: pick(/<published>([^<]+)<\/published>/),
+                description: decode(pick(/<media:description>([\s\S]*?)<\/media:description>/)).trim().slice(0, 200),
+              });
+            }
+            return entries.sort((a, b) => new Date(b.published) - new Date(a.published));
+          }
+
+          export function pickToday(entries, now = new Date()) {
+            const cutoff = lastSwapTime(now).getTime();
+            return entries.find((v) => new Date(v.published).getTime() <= cutoff) || entries.at(-1) || null;
+          }
+
+          async function main() {
+            const url = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+            const res = await fetch(url, { headers: { "user-agent": "aiwithkorea-daily-video" } });
+            if (!res.ok) throw new Error(`RSS ${res.status}`);
+            const recent = parseFeed(await res.text());
+            if (!recent.length) throw new Error("RSS에 영상 없음 — 기존 파일 유지");
+
+            const now = new Date();
+            const today = pickToday(recent, now);
+            const data = {
+              channelId: CHANNEL_ID,
+              swapHourKST: SWAP_HOUR_KST,
+              swappedAt: lastSwapTime(now).toISOString(),
+              today,
+              recent: recent.map(({ id, title, published }) => ({ id, title, published })),
+            };
+
+            // 오늘의 영상·목록이 그대로면 파일을 다시 쓰지 않음(불필요한 커밋 방지)
+            try {
+              const prev = JSON.parse(await readFile(OUT, "utf8"));
+              if (prev.today?.id === today.id && JSON.stringify(prev.recent) === JSON.stringify(data.recent)) {
+                console.log(`변경 없음: ${today.id}`);
+                return;
+              }
+            } catch { /* 첫 실행 */ }
+
+            await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
+            console.log(`오늘의 영상: ${today.id} ${today.title}`);
+          }
+
+          if (import.meta.url === `file://${process.argv[1]}`) {
+            main().catch((e) => { console.error(e.message); process.exit(1); });
+          }
+          SCRIPT
+          node /tmp/update-today-video.mjs
+      - name: 변경 시 커밋
+        run: |
+          git add data/today-video.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 오늘의 영상 갱신 $(TZ=Asia/Seoul date +%F)"
+          git push
