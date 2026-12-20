@@ -1,62 +1,106 @@
-/* aiwithkorea.com 최상단 「오늘의 영상」 — 매일 오전 6시(KST) 교체
-   index.html <head> 안에 <script src="today-video.js" defer></script> 한 줄로 연결 */
+/* aiwithkorea.com 「오늘의 쇼츠」 — 매일 오전 6시(KST) 자동 교체
+   - data/today-video.json(GitHub Actions가 매일 05:30·06:05 갱신)을 읽어
+     기존 #shorts 영역의 플레이어·제목·최근 목록을 오늘 기준으로 다시 채움
+   - 데이터 읽기 실패 시 페이지에 적힌 기존 내용 그대로 유지 */
 (function () {
-  if (document.getElementById("today-video")) return;
-  var css = ".tv{--tv-bg:#0b1020;--tv-ink:#f4f1ea;--tv-sub:#a9b0c3;--tv-accent:#ff6a2b;--tv-line:rgba(255,255,255,.12);\n      background:radial-gradient(120% 80% at 80% 0%,rgba(255,106,43,.18),transparent 60%),var(--tv-bg);\n      color:var(--tv-ink);padding:88px 20px 40px;font-family:inherit}\n    .tv__wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr minmax(260px,360px);gap:40px;align-items:center}\n    .tv__label{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.02em;\n      border:1px solid var(--tv-line);border-radius:999px;padding:6px 12px;color:var(--tv-sub)}\n    .tv__dot{width:8px;height:8px;border-radius:50%;background:var(--tv-accent);box-shadow:0 0 0 4px rgba(255,106,43,.2)}\n    .tv__title{font-size:clamp(24px,3.4vw,38px);line-height:1.3;font-weight:800;margin:16px 0 10px;word-break:keep-all}\n    .tv__desc{color:var(--tv-sub);font-size:15px;line-height:1.7;margin:0 0 20px;word-break:keep-all}\n    .tv__meta{font-size:13px;color:var(--tv-sub);margin:0 0 22px}\n    .tv__meta b{color:var(--tv-ink);font-weight:600}\n    .tv__btns{display:flex;flex-wrap:wrap;gap:10px}\n    .tv__btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}\n    .tv__btn--main{background:var(--tv-accent);color:#fff}\n    .tv__btn--ghost{border:1px solid var(--tv-line);color:var(--tv-ink)}\n    .tv__player{position:relative;aspect-ratio:9/16;max-height:72vh;width:100%;margin-left:auto;border-radius:20px;overflow:hidden;\n      background:#000;border:1px solid var(--tv-line);box-shadow:0 30px 60px rgba(0,0,0,.45)}\n    .tv__player iframe,.tv__poster{position:absolute;inset:0;width:100%;height:100%;border:0}\n    .tv__poster{cursor:pointer;padding:0;background:#000 center/cover no-repeat}\n    .tv__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;\n      background:rgba(255,106,43,.92);display:grid;place-items:center;transition:transform .15s}\n    .tv__poster:hover .tv__play,.tv__poster:focus-visible .tv__play{transform:translate(-50%,-50%) scale(1.06)}\n    .tv__play::after{content:\"\";margin-left:5px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #fff}\n    @media (max-width:760px){\n      .tv{padding:76px 16px 32px}\n      .tv__wrap{grid-template-columns:1fr;gap:22px}\n      .tv__player{order:-1;max-width:340px;margin:0 auto}\n    }\n    @media (prefers-reduced-motion:reduce){.tv__play{transition:none}}";
-  var html = "<div class=\"tv__wrap\">\n    <div class=\"tv__text\">\n      <span class=\"tv__label\"><span class=\"tv__dot\"></span>오늘의 영상 · 매일 오전 6시 교체</span>\n      <h2 class=\"tv__title\" id=\"tv-title\">오늘의 1분 질문 영상</h2>\n      <p class=\"tv__desc\" id=\"tv-desc\">브런치 글의 핵심 문장을 매일 짧은 영상으로 전합니다.</p>\n      <p class=\"tv__meta\" id=\"tv-meta\"></p>\n      <div class=\"tv__btns\">\n        <a class=\"tv__btn tv__btn--main\" id=\"tv-yt\" href=\"https://www.youtube.com/@davidhan-n4l/shorts\" target=\"_blank\" rel=\"noopener\">YouTube에서 보기</a>\n        <a class=\"tv__btn tv__btn--ghost\" href=\"#shorts\">지난 영상 목록</a>\n      </div>\n    </div>\n    <div class=\"tv__player\" id=\"tv-player\">\n      <button class=\"tv__poster\" id=\"tv-poster\" type=\"button\" aria-label=\"오늘의 영상 재생\"><span class=\"tv__play\"></span></button>\n    </div>\n  </div>";
-  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  var sec = document.createElement("section");
-  sec.id = "today-video"; sec.className = "tv"; sec.setAttribute("aria-labelledby", "tv-title");
-  sec.innerHTML = html;
-  var nav = document.querySelector("body > nav");
-  if (nav && nav.nextSibling) nav.parentNode.insertBefore(sec, nav.nextSibling);
-  else document.body.insertBefore(sec, document.body.firstChild);
+  var SWAP_HOUR = 6, KST = 9 * 3600 * 1000, DAY = 86400000;
+  var PLAYLIST = "UUSH0Xn4uMux_vnHhVaCkKnYBQ";
+  var DEFAULT_DESC = "브런치 글의 핵심 문장을 매일 짧은 영상으로 전합니다.";
+  var MAX_LIST = 6;
+  // 직접 정리해 둔 영상 설명·요점(있으면 우선 사용)
+  var NOTES = {
+    "0-wQ24zRG4E": { desc: "빠진 건 문장이 아니라 상대의 상황입니다. 보내기 전에 상대가 처한 자리를 한 번 떠올려 보세요.",
+      points: ["상대는 지금 어떤 상황인가요?", "이 메일로 무엇을 얻으려 하나요?", "읽는 사람이 바로 답할 수 있나요?"] },
+    "A2xg4_YeOFw": { desc: "AI에게 보고서를 맡기기 전에 3가지를 먼저 정합니다. 무엇을 정할지, 기한, 누가 결정할지 — 답보다 문제 정의가 먼저입니다.",
+      points: ["무엇을 정해야 하나요?", "기한은 언제인가요?", "누가 결정하나요?"] },
+    "NO8a1_UnR78": { desc: "연재 「AI에게 답을 묻기 전에, 문제를 다시 보라」 — 답보다 문제가 먼저입니다.", points: [] }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var player = $("shortsPlayer"), list = $("shortsList");
+  if (!player || !list) return;
 
-    var CHANNEL = "UC0Xn4uMux_vnHhVaCkKnYBQ";
-    var UPLOADS = "UU" + CHANNEL.slice(2);           // 채널 업로드 재생목록
-    var SWAP_HOUR = 6, KST = 9 * 3600 * 1000, DAY = 86400000;
-    var $ = function (id) { return document.getElementById(id); };
+  function lastSwap(now) {
+    var k = new Date(now + KST);
+    var t = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), SWAP_HOUR) - KST;
+    return now < t ? t - DAY : t;
+  }
+  function kdate(ms, opt) {
+    return new Intl.DateTimeFormat("ko-KR", Object.assign({ timeZone: "Asia/Seoul" }, opt)).format(new Date(ms));
+  }
+  function validId(id) { return /^[A-Za-z0-9_-]{11}$/.test(id || ""); }
+  function cleanDesc(s) {
+    s = (s || "").trim();
+    if (!s || /^(https?:\/\/\S+\s*)+$/.test(s)) return "";   // 주소만 있는 설명은 쓰지 않음
+    return s.length > 140 ? s.slice(0, 138) + "…" : s;
+  }
+  function src(id, autoplay) {
+    return "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1&list=" + PLAYLIST + (autoplay ? "&autoplay=1" : "");
+  }
 
-    // 가장 최근 오전 6시(KST) — 방문자 기기 시간대와 무관하게 한국 시간 기준
-    function lastSwap(now) {
-      var k = new Date(now + KST);
-      var t = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), SWAP_HOUR) - KST;
-      return now < t ? t - DAY : t;
+  function render(items, swapMs) {
+    function show(i, autoplay) {
+      var v = items[i]; if (!v) return;
+      var n = NOTES[v.id] || {};
+      var s = src(v.id, autoplay);
+      if (autoplay || player.src !== s) player.src = s;
+      player.title = v.title + " — David Han YouTube Shorts";
+      $("shortsTitle").textContent = v.title;
+      $("shortsDesc").textContent = n.desc || cleanDesc(v.description) || DEFAULT_DESC;
+      $("shortsUpdated").textContent = i === 0
+        ? kdate(swapMs, { month: "long", day: "numeric" }) + " 오늘의 쇼츠 · 매일 오전 6시 교체"
+        : kdate(new Date(v.published).getTime(), { month: "long", day: "numeric" }) + " 업로드";
+      $("shortsWatch").href = "https://www.youtube.com/shorts/" + v.id;
+      var pts = $("shortsPoints"), p = n.points || [];
+      pts.innerHTML = ""; pts.style.display = p.length ? "grid" : "none";
+      p.forEach(function (t, j) {
+        var li = document.createElement("li"), b = document.createElement("b");
+        b.textContent = ("0" + (j + 1)).slice(-2); li.appendChild(b); li.appendChild(document.createTextNode(t));
+        pts.appendChild(li);
+      });
+      list.querySelectorAll(".shorts-item").forEach(function (btn, j) {
+        btn.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
     }
-    function pick(list) {
-      var cut = lastSwap(Date.now());
-      list = (list || []).filter(function (v) { return /^[A-Za-z0-9_-]{11}$/.test(v.id); })
+    list.innerHTML = "";
+    items.forEach(function (v, i) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "shorts-item";
+      btn.setAttribute("aria-label", v.title + " 재생");
+      var play = document.createElement("span"); play.className = "play"; play.textContent = "▶";
+      var mid = document.createElement("span");
+      var t = document.createElement("span"); t.className = "t"; t.textContent = v.title;
+      var d = document.createElement("span"); d.className = "d";
+      d.textContent = kdate(new Date(v.published).getTime(), { year: "numeric", month: "long", day: "numeric" });
+      mid.appendChild(t); mid.appendChild(d); btn.appendChild(play); btn.appendChild(mid);
+      if (i === 0) { var b = document.createElement("span"); b.className = "new"; b.textContent = "오늘"; btn.appendChild(b); }
+      btn.addEventListener("click", function () { show(i, true); });
+      list.appendChild(btn);
+    });
+    var latest = $("shortsLatestBtn");
+    if (latest) {
+      var clone = latest.cloneNode(true);             // 기존 클릭 동작 교체
+      clone.textContent = "오늘의 쇼츠 재생";
+      latest.parentNode.replaceChild(clone, latest);
+      clone.addEventListener("click", function () { show(0, true); });
+    }
+    show(0, false);
+  }
+
+  fetch("data/today-video.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      var swap = lastSwap(Date.now());
+      var all = (d.recent || []).filter(function (v) { return validId(v.id); })
         .sort(function (a, b) { return new Date(b.published) - new Date(a.published); });
-      for (var i = 0; i < list.length; i++) if (new Date(list[i].published).getTime() <= cut) return list[i];
-      return list[list.length - 1] || null;
-    }
-    function fmt(d) {
-      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short" }).format(d);
-    }
-    function mount(src) {
-      $("tv-player").innerHTML = '<iframe src="' + src + '" title="오늘의 영상" ' +
-        'allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
-    }
-    function show(v) {
-      var next = lastSwap(Date.now()) + DAY;
-      $("tv-meta").innerHTML = "<b>" + fmt(new Date(lastSwap(Date.now()))) + "</b> 영상 · 다음 교체 " + fmt(new Date(next)) + " 오전 6시";
-      if (!v) {                                     // 데이터 없음 → 업로드 목록 최신순
-        $("tv-poster").onclick = function () { mount("https://www.youtube-nocookie.com/embed/videoseries?list=" + UPLOADS + "&autoplay=1&rel=0"); };
-        return;
+      if (d.today && validId(d.today.id)) {
+        all.forEach(function (v) { if (v.id === d.today.id) v.description = d.today.description; });
       }
-      $("tv-title").textContent = v.title || "오늘의 1분 질문 영상";
-      if (v.description) $("tv-desc").textContent = v.description;
-      $("tv-yt").href = "https://www.youtube.com/shorts/" + v.id;
-      $("tv-poster").style.backgroundImage = "url(https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg)";
-      $("tv-poster").onclick = function () { mount("https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0&playsinline=1"); };
-    }
-
-    fetch("data/today-video.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (d) {
-        var v = pick((d.recent || []).concat(d.today ? [d.today] : []));
-        if (v && d.today && d.today.id === v.id) v.description = d.today.description;
-        show(v);
-      })
-      .catch(function () { show(null); });
-  })();
+      // 오늘의 영상 = 가장 최근 오전 6시 이전 업로드 중 최신, 이후 업로드분은 다음 날로
+      var shown = all.filter(function (v) { return new Date(v.published).getTime() <= swap; });
+      if (!shown.length) return;
+      var seen = {}, items = [];
+      shown.forEach(function (v) { if (!seen[v.title] && items.length < MAX_LIST) { seen[v.title] = 1; items.push(v); } });
+      render(items, swap);
+    })
+    .catch(function () { /* 기존 내용 유지 */ });
+})();
