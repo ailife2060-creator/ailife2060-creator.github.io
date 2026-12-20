@@ -107,9 +107,9 @@
 
 /* 리뉴얼 레이어 불러오기 (2026-12-20): 화면 배치·디자인은 renewal.css·renewal.js에서 관리 */
 (function () {
-  if (document.querySelector('link[href="renewal.css"]')) return;
-  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "renewal.css";
+  if (document.querySelector('link[href^="renewal.css"]')) return;
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "renewal.css?v=2";
   document.head.appendChild(l);
-  var s = document.createElement("script"); s.src = "renewal.js"; s.defer = true;
+  var s = document.createElement("script"); s.src = "renewal.js?v=2"; s.defer = true;
   document.head.appendChild(s);
 })();
