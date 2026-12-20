@@ -1,0 +1,124 @@
+/* aiwithkorea.com 리뉴얼 레이어 (2026-12-20)
+   - 맨 위 「오늘의 쇼츠」(매일 06시 교체) ↔ 중간 「실무 AI 작업 노트」 위치 교체
+   - 상단 메뉴 한 줄 고정, 좁은 화면은 ☰
+   - 중간 「실무 AI 노트」 영상: 소리 없이 자동 반복 재생, 누르면 음악 켜고 처음부터
+   - 페이지 열릴 때 제목 줄 순차 등장 1회
+   - 오늘의 쇼츠 최근 목록 가로 넘김 띠 */
+
+/* 1. 상단 메뉴 한 줄 */
+.logo,.nav-links a,.nav-cta{white-space:nowrap}
+.nav-links{gap:clamp(12px,1.4vw,22px)}
+.nav-links a{font-size:14.5px}
+@media (max-width:1180px){
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(7,11,22,.97);
+    flex-direction:column;padding:16px 22px 22px;gap:4px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 2px;font-size:17px}
+  .nav-cta{display:none}
+}
+
+/* 2. 첫 화면: 매일 바뀌는 「오늘의 쇼츠」 무대 */
+#shorts.stage-top{padding-top:calc(64px + clamp(36px,5vw,80px));padding-bottom:clamp(56px,7vw,96px);
+  background:radial-gradient(90% 70% at 85% 30%,rgba(255,106,43,.16),transparent 62%),var(--bg2)}
+#shorts.stage-top h2{font-size:clamp(34px,5vw,60px);line-height:1.08;letter-spacing:-.025em;margin-bottom:14px}
+#shorts.stage-top .lead{max-width:62ch}
+/* 중간: 「실무 AI 작업 노트」 영상 */
+#aishorts.mid{padding-top:96px}
+#aishorts .aishorts-grid{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,5vw,72px)}
+.stage-play{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;
+  background:var(--orange);color:#fff;font:inherit;font-weight:850;font-size:15px;cursor:pointer;
+  box-shadow:0 12px 30px rgba(255,106,43,.35)}
+.stage-play[hidden]{display:none}
+.aishorts-frame{position:relative}
+@media (max-width:920px){#aishorts.mid{padding-top:68px}}
+
+/* 3. 제목 줄 순차 등장(한 번) */
+.hl-line{display:block;overflow:hidden;padding-bottom:.06em}
+.hl-line>span{display:block}
+body.motion-ok .hl-line>span{animation:hlUp .9s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(.15s + var(--i,0)*.14s)}
+@keyframes hlUp{from{transform:translateY(105%)}to{transform:none}}
+
+/* 4. 오늘의 쇼츠 최근 목록 가로 띠 */
+.shorts-list{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:2px 2px 10px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.shorts-list .shorts-item{flex:0 0 min(300px,82%);scroll-snap-align:start;min-width:0}
+.shorts-list .shorts-item .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.strip-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.strip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:#fff;font:inherit;font-size:18px;cursor:pointer}
+.strip-nav button:hover{border-color:rgba(255,178,94,.55)}
+.strip-nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  body.motion-ok .hl-line>span{animation:none}
+  .shorts-list{scroll-behavior:auto}
+}
+
+/* ===== 14가지 디자인·모션 스킬 적용 레이어 (2026-12-20) =====
+   Hallmark 기본선 · Impeccable 마감 · UI UX Pro Max 접근성 · Taste 첫 화면 정리
+   Emil Kowalski 모션 원칙 · React Bits 스포트라이트 카드(일반 HTML로 직접 구현)
+   Keyframe Gallery는 참고만, 영상 도구 4종은 쇼츠 제작용으로 별도 */
+
+/* 5. 공통 토큰: 속도와 곡선을 한곳에서 관리 (Emil Kowalski) */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --dur-press:160ms; --dur-ui:220ms;
+  --faint:#8391ab; /* 어두운 카드 위 보조 글씨 대비 4.0 → 5.3 이상 (UI UX Pro Max) */
+  --focus:#ffd9b8;
+}
+
+/* 6. 가로 넘침 차단, 긴 제목 줄바꿈 (Hallmark) */
+html,body{overflow-x:clip}
+h1,h2,h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p,li{text-wrap:pretty}
+
+/* 7. 키보드 사용자를 위한 초점 표시, 지연 없이 즉시 (Hallmark·Impeccable) */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,
+input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:2px solid var(--focus);outline-offset:3px;transition:none}
+
+/* 8. 버튼 누름 반응 0.16초, 지정 속성만 전환 (Emil Kowalski) */
+.btn,.stage-play,.strip-nav button,.fw-step,.shorts-item{
+  transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out)}
+.btn:active,.stage-play:active,.strip-nav button:active,.fw-step:active,.shorts-item:active{transform:scale(.97)}
+.stage-play:active{transform:translateX(-50%) scale(.97)}
+
+/* 9. 마우스가 있는 기기에서만 떠오름 효과 (Emil Kowalski·UI UX Pro Max) */
+@media (hover:hover) and (pointer:fine){
+  .news-card:hover,.art:hover,.chan:hover,.prod:hover,.value:hover{transform:translateY(-3px)}
+}
+@media (hover:none){
+  .news-card:hover,.art:hover,.chan:hover,.prod:hover,.value:hover{transform:none}
+}
+
+/* 10. 스포트라이트 카드: 마우스 위치를 따라 은은한 빛 (React Bits 방식, 직접 구현) */
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,140,80,.13),transparent 70%);
+  opacity:0;transition:opacity var(--dur-ui) var(--ease-out)}
+.spot.lit::after{opacity:1}
+
+/* 11. 라벨 정리: 넓은 자간 대문자 줄이기 (Taste·Hallmark) */
+.aishorts-note{letter-spacing:0;text-transform:none}
+.scene-kicker{letter-spacing:.08em}
+
+/* 12. 손가락 터치 영역 44px 이상 (UI UX Pro Max) */
+.nav-links a{min-height:44px;display:inline-flex;align-items:center}
+.menu-btn{min-width:44px;min-height:44px}
+
+/* 13. 화면 진입 시 영상 테두리 서서히 밝아짐, 지원 브라우저만 (Keyframe Gallery 참고) */
+@supports (animation-timeline:view()){
+  body.motion-ok #aishorts .aishorts-frame{animation:frameIn linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  @keyframes frameIn{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:none}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.stage-play:active,.strip-nav button:active,.fw-step:active,.shorts-item:active{transform:none}
+  .stage-play:active{transform:translateX(-50%)}
+  .spot::after{display:none}
+  body.motion-ok #aishorts .aishorts-frame{animation:none}
+}
