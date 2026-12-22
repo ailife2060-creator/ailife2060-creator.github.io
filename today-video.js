@@ -4,7 +4,6 @@
    - 데이터 읽기 실패 시 페이지에 적힌 기존 내용 그대로 유지 */
 (function () {
   var SWAP_HOUR = 6, KST = 9 * 3600 * 1000, DAY = 86400000;
-  var PLAYLIST = "UUSH0Xn4uMux_vnHhVaCkKnYBQ";
   var DEFAULT_DESC = "브런치 글의 핵심 문장을 매일 짧은 영상으로 전합니다.";
   var MAX_LIST = 6;
   // 직접 정리해 둔 영상 설명·요점(있으면 우선 사용)
@@ -33,11 +32,16 @@
     if (!s || /^(https?:\/\/\S+\s*)+$/.test(s)) return "";   // 주소만 있는 설명은 쓰지 않음
     return s.length > 140 ? s.slice(0, 138) + "…" : s;
   }
+  // 한글 제목 쇼츠만 노출(2026-12-22). 이어보기도 채널 전체 목록 대신 한글 쇼츠끼리만 연결
+  function isKorean(v) { return /[가-힣]/.test(v.title || ""); }
+  var queue = [];
   function src(id, autoplay) {
-    return "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1&list=" + PLAYLIST + (autoplay ? "&autoplay=1" : "");
+    var next = queue.filter(function (q) { return q !== id; }).join(",");
+    return "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1" + (next ? "&playlist=" + next : "") + (autoplay ? "&autoplay=1" : "");
   }
 
   function render(items, swapMs) {
+    queue = items.map(function (v) { return v.id; });
     function show(i, autoplay) {
       var v = items[i]; if (!v) return;
       var n = NOTES[v.id] || {};
@@ -90,7 +94,7 @@
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (d) {
       var swap = lastSwap(Date.now());
-      var all = (d.recent || []).filter(function (v) { return validId(v.id); })
+      var all = (d.recent || []).filter(function (v) { return validId(v.id) && isKorean(v); })
         .sort(function (a, b) { return new Date(b.published) - new Date(a.published); });
       if (d.today && validId(d.today.id)) {
         all.forEach(function (v) { if (v.id === d.today.id) v.description = d.today.description; });
