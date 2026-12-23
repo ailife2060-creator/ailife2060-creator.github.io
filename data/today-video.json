@@ -1,14 +1,19 @@
 {
   "channelId": "UC0Xn4uMux_vnHhVaCkKnYBQ",
   "swapHourKST": 6,
-  "swappedAt": "2026-12-21T21:00:00.000Z",
+  "swappedAt": "2026-12-22T21:00:00.000Z",
   "today": {
-    "id": "hXwDgXbNEtk",
-    "title": "Plain Ops Work Bundle — Stop Asking AI for Answers First",
-    "published": "2026-12-21T07:52:11+00:00",
-    "description": "https://payhip.com/b/MlVtL\nHR & General Affairs AI Pack, Global Business Email Kit, 30-Day Scripture & Gratitude Journal. Templates by a 27-year HR practitioner. https://brunch.co.kr/@a2424c82fc944a6 "
+    "id": "x30nA9IQrEk",
+    "title": "AI 보고서 쓰기 전 정할 3가지: 결정 범위·기한·결정권자 #Shorts",
+    "published": "2026-12-22T08:06:51+00:00",
+    "description": "AI에게 \"보고서 써 줘\" 하기 전에\n먼저 정할 3가지가 있습니다.\n\n① 무엇을 정해야 하나요?\n② 기한은 언제인가요?\n③ 누가 결정하나요?\n\n답보다 문제가 먼저입니다.\n\n📖 브런치 연재 읽기\n채널 이름 누르기 → '브런치' 링크\n또는 영상 끝 QR을 카메라로 찍기\nbrunch.co.kr/@a2424c82fc944a6\n\n2027년 1월 중순 출간 예정\nD"
   },
   "recent": [
+    {
+      "id": "x30nA9IQrEk",
+      "title": "AI 보고서 쓰기 전 정할 3가지: 결정 범위·기한·결정권자 #Shorts",
+      "published": "2026-12-22T08:06:51+00:00"
+    },
     {
       "id": "hXwDgXbNEtk",
       "title": "Plain Ops Work Bundle — Stop Asking AI for Answers First",
@@ -48,11 +53,6 @@
       "id": "0-wQ24zRG4E",
       "title": "AI 메일이 차갑게 느껴지는 이유",
       "published": "2026-12-18T03:06:39+00:00"
-    },
-    {
-      "id": "A2xg4_YeOFw",
-      "title": "AI 보고서 쓰기 전 정할 3가지: 결정 범위·기한·결정권자 #Shorts",
-      "published": "2026-12-17T05:21:48+00:00"
     }
   ]
 }
