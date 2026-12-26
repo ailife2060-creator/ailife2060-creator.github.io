@@ -30,6 +30,25 @@
 <link rel="stylesheet" href="../assets/css/site.css?v=1226b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='(min-width:900px)'">
 <style>@media(min-width:1200px) and (max-width:1330px){.bar nav{gap:14px}.bar nav a{font-size:14.4px;letter-spacing:-.01em}.mark{flex:none}}</style>
+<style>
+/* Topic links below the Shorts carousel */
+#related{margin-top:48px}
+#related h3{font-size:clamp(24px,3vw,34px)}
+#related>p{margin:8px 0 18px;color:var(--onnight)}
+#related details{border-color:#354469}
+#related summary{font-size:clamp(17px,2vw,21px);padding-block:17px}
+#related summary::after{border-color:#a9bfff;top:22px}
+#related details[open] summary{color:#baceff}
+#related details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:10px}
+#related a{display:block;background:#192952;padding:14px 18px;border-radius:14px;color:white;font-size:16px;text-decoration:none}
+#related a:hover,#related a:focus-visible{background:#2a4892}
+#related a b{display:block;color:#bbceff;font-size:14px}
+#related a[data-clip] b{color:#ffb192}
+#related a[aria-current=true]{box-shadow:inset 0 0 0 2px #ff935f}
+.topic-jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:18px;font-size:16px;font-weight:600}
+.topic-jump a{display:inline-flex;align-items:center;min-height:44px}
+.topic-jump a:hover{text-decoration-thickness:2px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -96,6 +115,17 @@
   </div>
   <div class="swiper" id="shortsSwiper"><div class="swiper-wrapper" id="shortsList"></div></div>
   <div class="wrap strip"><button type="button" id="prevS" aria-label="Previous Short"></button><button type="button" id="nextS" aria-label="Next Short"></button><a href="https://www.youtube.com/@davidhan-n4l/shorts" target="_blank" rel="noopener">All Shorts on the channel</a></div>
+<div class="wrap" id="related"><h3>Read alongside the Shorts</h3><p>Browse related Brunch essays, Tistory guides and videos. Most are in Korean.</p>
+<details name="topic" id="topic-plan" open><summary>Planning and follow-through</summary><div><a href="https://www.youtube.com/shorts/hARCJ6DlRu0" target="_blank" rel="noopener" data-clip="hARCJ6DlRu0"><b>YouTube Shorts</b><span lang="ko">새해 계획, AI에게 맡기기 전에 정할 3가지</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/307" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">계획은 11일째에 무너집니다</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/306" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">성공 기준을 나중에 정하면, 무엇을 해도 성공입니다</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/329" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">팀장의 AI 도입 90일 실행 워크북</span></a><a href="https://record17373.tistory.com/36" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">현장에서 쓰는 프롬프트 템플릿 25선</span></a></div></details>
+<details name="topic" id="topic-handover"><summary>Handovers and team routines</summary><div><a href="https://www.youtube.com/shorts/3aeDNE4LQGE" target="_blank" rel="noopener" data-clip="3aeDNE4LQGE"><b>YouTube Shorts</b><span lang="ko">휴가 인수인계, AI에게 맡기기 전에 정할 3가지</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/314" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">팀 전체가 쓰는 AI 업무 규칙 만들기</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/320" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">팀의 반복 업무를 AI로 재설계하는 업무 진단표</span></a><a href="https://record17373.tistory.com/64" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">복붙만 하면 끝! HR 실무자가 매일 쓰는 ChatGPT 템플릿 7종</span></a></div></details>
+<details name="topic" id="topic-hire"><summary>Onboarding and interviews</summary><div><a href="https://www.youtube.com/shorts/iAxFdcmv1uQ" target="_blank" rel="noopener" data-clip="iAxFdcmv1uQ"><b>YouTube Shorts</b><span lang="ko">신입 첫 주 안내문, AI에게 맡기기 전에 정할 3가지</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/316" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">AI가 다해 주는 시대에 신입을 어떻게 가르칠 것인가?</span></a><a href="https://record17373.tistory.com/50" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">커리어 전환 후 첫 100일</span></a><a href="https://www.youtube.com/shorts/FkE9DjOkzNc" target="_blank" rel="noopener" data-clip="FkE9DjOkzNc"><b>YouTube Shorts</b><span lang="ko">AI 면접 질문, 그대로 쓰면 안 되는 이유</span></a><a href="https://record17373.tistory.com/52" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">면접 질문 자동 생성 시스템 구축</span></a><a href="https://record17373.tistory.com/71" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">HR 전문가가 말하는 면접 탈락 이유</span></a></div></details>
+<details name="topic" id="topic-report"><summary>Reports and review</summary><div><a href="https://www.youtube.com/shorts/x30nA9IQrEk" target="_blank" rel="noopener" data-clip="x30nA9IQrEk"><b>YouTube Shorts</b><span lang="ko">AI 보고서 쓰기 전 정할 3가지: 결정 범위·기한·결정권자</span></a><a href="https://record17373.tistory.com/84" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">AI에게 답을 묻기 전에, 문제를 다시 보라</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/315" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">팀원이 AI로 만든 결과물, 어떻게 검토할 것인가</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/323" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">성과평가를 &#x27;열심&#x27;이 아닌 &#x27;근거&#x27;로  쓰는 AI 템플릿</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/304" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">AI에게 맡기면 안 되는 부분은 따로 있습니다</span></a><a href="https://record17373.tistory.com/79" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">Claude 질문에 목적·조건·결과 형식 넣기</span></a></div></details>
+<details name="topic" id="topic-meeting"><summary>Meetings and next steps</summary><div><a href="https://www.youtube.com/shorts/tuEt66nVmcg" target="_blank" rel="noopener" data-clip="tuEt66nVmcg"><b>YouTube Shorts</b><span lang="ko">회의가 길어지는 이유</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/317" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">회의 시간을 절반으로 줄이는 AI 활용 설계</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/308" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">회의는 끝났고, 아무것도 시작되지 않았습니다</span></a><a href="https://record17373.tistory.com/69" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">ChatGPT 업무 프롬프트 10선</span></a></div></details>
+<details name="topic" id="topic-email"><summary>Tone and translation</summary><div><a href="https://www.youtube.com/shorts/LKpueLmklnE" target="_blank" rel="noopener" data-clip="LKpueLmklnE"><b>YouTube Shorts</b><span lang="ko">AI 메일이 차갑게 느껴지는 이유</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/312" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">번역과 외국어 메일, AI를 믿어도 되는 선은 어디까지</span></a><a href="https://record17373.tistory.com/35" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">프롬프트의 비밀, 누가·무엇을·어떻게</span></a><a href="https://www.youtube.com/shorts/0-wQ24zRG4E" target="_blank" rel="noopener" data-clip="0-wQ24zRG4E"><b>YouTube Shorts</b><span lang="ko">AI 메일이 차갑게 느껴지는 이유 (earlier video)</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/305" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">번역과 영문 메일, AI를 믿어도 되는 선은 어디까지?</span></a></div></details>
+<details name="topic" id="topic-questions"><summary>Defining the problem</summary><div><a href="https://www.youtube.com/shorts/dyT2tKanC9c" target="_blank" rel="noopener" data-clip="dyT2tKanC9c"><b>YouTube Shorts</b><span lang="ko">AI에게 답을 묻기 전에 문제를 다시 보라</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/248" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">답은 넘쳐나는데  왜 문제는 그대로일까</span></a><a href="https://record17373.tistory.com/82" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">연재 예고 1분 영상</span></a><a href="https://www.youtube.com/shorts/7q4404PCEa8" target="_blank" rel="noopener" data-clip="7q4404PCEa8"><b>YouTube Shorts</b><span lang="ko">AI에게 답을 묻기 전에 정할 3가지</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/313" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">AI에게 물어보면 안 되는 질문 일곱 가지</span></a><a href="https://record17373.tistory.com/83" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">Claude의 첫 답이 아쉽다면? 대화를 이어가는 3가지 후속 질문</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/309" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">그 문제는 해결된 게 아니라, 조용해진 것입니다</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/310" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">규칙은 남았고, 이유는 사라졌습니다</span></a></div></details>
+<details name="topic" id="topic-work"><summary>Adopting AI at work</summary><div><a href="https://www.youtube.com/shorts/hXwDgXbNEtk" target="_blank" rel="noopener" data-clip="hXwDgXbNEtk"><b>YouTube Shorts</b><span lang="en">Plain Ops Work Bundle — Stop Asking AI for Answers First</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/327" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">AI를 도입할 때, 먼저 바꿔야 할 것은 도구가 아니다</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/311" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">AI를 잘 쓰는 한 명이, 팀을 느리게 만듭니다</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/322" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">AI 시대에 더 가치가 높아지는  사람의 3가지 능력</span></a><a href="https://record17373.tistory.com/64" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">복붙만 하면 끝! HR 실무자가 매일 쓰는 ChatGPT 템플릿 7종</span></a></div></details>
+<details name="topic" id="topic-author"><summary>Author and Claude books</summary><div><a href="https://www.youtube.com/shorts/LFFDV3ub5Es" target="_blank" rel="noopener" data-clip="LFFDV3ub5Es"><b>YouTube Shorts</b><span lang="ko">브런치와 홈페이지 링크 안내</span></a><a href="https://record17373.tistory.com/80" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">작가 하늘 소개</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/319" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">Claude로 쓰고 일하는 법</span></a><a href="https://record17373.tistory.com/78" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">Claude 실무 전자책 두 권 소개</span></a><a href="https://brunch.co.kr/@a2424c82fc944a6/159" target="_blank" rel="noopener"><b>Brunch</b><span lang="ko">19화 Claude로 지식 브랜드를 만드는 법</span></a><a href="https://record17373.tistory.com/77" target="_blank" rel="noopener"><b>Tistory</b><span lang="ko">Claude, 지금 나는 이렇게 쓴다</span></a></div></details>
+</div>
 </section>
 
 
@@ -175,19 +205,19 @@
       <a class="btn" href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Follow on Brunch</a>
     </div>
     <div class="phases">
-      <details name="ph" open><summary><span>Part 1</span>See the problem again</summary><div><h3>Look at the problem before you look for answers</h3><p>Symptoms and causes, redefining the problem, the five whys. AI has not entered yet. First we look at our own habits of thought.</p><ul class="tags"><li>Symptom vs cause</li><li>Redefinition</li><li>5 Whys</li></ul></div></details>
-      <details name="ph"><summary><span>Part 2</span>Give it structure</summary><div><h3>Turn a complex problem into a visible structure</h3><p>MECE breakdown, fishbone analysis, hidden assumptions, checking for the wrong problem. A vague problem becomes something you can move.</p><ul class="tags"><li>MECE</li><li>Fishbone</li><li>Hidden assumptions</li></ul></div></details>
-      <details name="ph"><summary><span>Part 3</span>Build the AI team</summary><div><h3>Make AI a problem-solving team, not a search box</h3><p>Four AIs enter here. The work leads, not the tools: you design who does what, and when.</p><ul class="tags"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Perplexity</li></ul></div></details>
-      <details name="ph"><summary><span>Part 4</span>Verify</summary><div><h3>Do not trust the solution, test it</h3><p>Hypothesis testing, building the opposing view, checking evidence, a solution matrix. A good idea and a solution that works are different things.</p><ul class="tags"><li>Hypothesis tests</li><li>Opposing view</li><li>Evaluation matrix</li></ul></div></details>
-      <details name="ph"><summary><span>Part 5</span>Prove it small</summary><div><h3>Do not start big, prove it small</h3><p>Pilot design, success criteria set in advance, a 30-day plan. Execution is not courage but a process of testing.</p><ul class="tags"><li>Pilot</li><li>Success criteria</li><li>30-day plan</li></ul></div></details>
-      <details name="ph"><summary><span>Part 6</span>Leave a system</summary><div><h3>Solve one problem, leave one system</h3><p>Preventing recurrence, documenting what you learned, a team prompt library, and finally the master meta-prompt that ties the whole series together.</p><ul class="tags"><li>Prevention</li><li>Documentation</li><li>Master meta-prompt</li></ul></div></details>
+      <details name="ph" open><summary><span>Part 1</span>See the problem again</summary><div><h3>Look at the problem before you look for answers</h3><p>Symptoms and causes, redefining the problem, the five whys. AI has not entered yet. First we look at our own habits of thought.</p><ul class="tags"><li>Symptom vs cause</li><li>Redefinition</li><li>5 Whys</li></ul><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/248" target="_blank" rel="noopener">Brunch · 답은 넘쳐나는데  왜 문제는 그대로일까</a><a href="https://record17373.tistory.com/84" target="_blank" rel="noopener">Tistory · AI에게 답을 묻기 전에, 문제를 다시 보라</a><a href="https://www.youtube.com/shorts/dyT2tKanC9c" target="_blank" rel="noopener">YouTube Shorts · AI에게 답을 묻기 전에 문제를 다시 보라</a></div></div></details>
+      <details name="ph"><summary><span>Part 2</span>Give it structure</summary><div><h3>Turn a complex problem into a visible structure</h3><p>MECE breakdown, fishbone analysis, hidden assumptions, checking for the wrong problem. A vague problem becomes something you can move.</p><ul class="tags"><li>MECE</li><li>Fishbone</li><li>Hidden assumptions</li></ul><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/320" target="_blank" rel="noopener">Brunch · 팀의 반복 업무를 AI로 재설계하는 업무 진단표</a><a href="https://record17373.tistory.com/35" target="_blank" rel="noopener">Tistory · 프롬프트의 비밀, 누가·무엇을·어떻게</a><a href="https://www.youtube.com/shorts/7q4404PCEa8" target="_blank" rel="noopener">YouTube Shorts · AI에게 답을 묻기 전에 정할 3가지</a></div></div></details>
+      <details name="ph"><summary><span>Part 3</span>Build the AI team</summary><div><h3>Make AI a problem-solving team, not a search box</h3><p>Four AIs enter here. The work leads, not the tools: you design who does what, and when.</p><ul class="tags"><li>Claude</li><li>ChatGPT</li><li>Gemini</li><li>Perplexity</li></ul><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/311" target="_blank" rel="noopener">Brunch · AI를 잘 쓰는 한 명이, 팀을 느리게 만듭니다</a><a href="https://record17373.tistory.com/77" target="_blank" rel="noopener">Tistory · Claude, 지금 나는 이렇게 쓴다</a><a href="https://www.youtube.com/shorts/hXwDgXbNEtk" target="_blank" rel="noopener">YouTube Shorts · Plain Ops Work Bundle — Stop Asking AI for Answers First</a></div></div></details>
+      <details name="ph"><summary><span>Part 4</span>Verify</summary><div><h3>Do not trust the solution, test it</h3><p>Hypothesis testing, building the opposing view, checking evidence, a solution matrix. A good idea and a solution that works are different things.</p><ul class="tags"><li>Hypothesis tests</li><li>Opposing view</li><li>Evaluation matrix</li></ul><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/315" target="_blank" rel="noopener">Brunch · 팀원이 AI로 만든 결과물, 어떻게 검토할 것인가</a><a href="https://record17373.tistory.com/83" target="_blank" rel="noopener">Tistory · Claude의 첫 답이 아쉽다면? 대화를 이어가는 3가지 후속 질문</a><a href="https://www.youtube.com/shorts/x30nA9IQrEk" target="_blank" rel="noopener">YouTube Shorts · AI 보고서 쓰기 전 정할 3가지: 결정 범위·기한·결정권자</a></div></div></details>
+      <details name="ph"><summary><span>Part 5</span>Prove it small</summary><div><h3>Do not start big, prove it small</h3><p>Pilot design, success criteria set in advance, a 30-day plan. Execution is not courage but a process of testing.</p><ul class="tags"><li>Pilot</li><li>Success criteria</li><li>30-day plan</li></ul><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/306" target="_blank" rel="noopener">Brunch · 성공 기준을 나중에 정하면, 무엇을 해도 성공입니다</a><a href="https://brunch.co.kr/@a2424c82fc944a6/329" target="_blank" rel="noopener">Brunch · 팀장의 AI 도입 90일 실행 워크북</a><a href="https://www.youtube.com/shorts/hARCJ6DlRu0" target="_blank" rel="noopener">YouTube Shorts · 새해 계획, AI에게 맡기기 전에 정할 3가지</a></div></div></details>
+      <details name="ph"><summary><span>Part 6</span>Leave a system</summary><div><h3>Solve one problem, leave one system</h3><p>Preventing recurrence, documenting what you learned, a team prompt library, and finally the master meta-prompt that ties the whole series together.</p><ul class="tags"><li>Prevention</li><li>Documentation</li><li>Master meta-prompt</li></ul><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/314" target="_blank" rel="noopener">Brunch · 팀 전체가 쓰는 AI 업무 규칙 만들기</a><a href="https://record17373.tistory.com/64" target="_blank" rel="noopener">Tistory · 복붙만 하면 끝! HR 실무자가 매일 쓰는 ChatGPT 템플릿 7종</a><a href="https://www.youtube.com/shorts/3aeDNE4LQGE" target="_blank" rel="noopener">YouTube Shorts · 휴가 인수인계, AI에게 맡기기 전에 정할 3가지</a></div></div></details>
     </div>
   </div>
   <div class="wrap reads" id="read">
     <h2>Start here</h2>
     <a class="lead" href="https://brunch.co.kr/@a2424c82fc944a6/248" target="_blank" rel="noopener"><span>First essay of the series</span><h3>So many answers, so why is the problem still here?</h3><p>If tools got ten times better and results did not, the tool is not the problem. The series opens with a turnover case and the milkshake story.</p></a>
     <a href="https://brunch.co.kr/@a2424c82fc944a6/159" target="_blank" rel="noopener"><span>Claude: How I Use It</span><h3>Building a knowledge brand with Claude</h3><p>The real process of writing, collecting and building a brand together with AI.</p></a>
-    <a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener"><span>Practical AI, HR notes</span><h3>Working notes from an HR practitioner</h3><p>Reviewing AI-made work, training new hires, where to stop with English emails: essays you can use on the job.</p></a>
+    <a href="https://brunch.co.kr/@a2424c82fc944a6/316" target="_blank" rel="noopener"><span>Practical AI, HR notes</span><h3>Training new hires with AI</h3><p>What should new hires learn when AI can already write the first draft?</p></a>
   </div>
 </section>
 
@@ -202,7 +232,7 @@
         <li><b>Do not take AI’s first answer as the conclusion</b>The cause it finds is a hypothesis. Ask “why is that?” three more times.</li>
         <li><b>Define the real problem in one sentence</b>Add a question that challenges what you took for granted.</li>
       </ol>
-      <a class="btn line" href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Full guide on Brunch (Korean)</a>
+      <a class="btn line" href="https://brunch.co.kr/@a2424c82fc944a6/248" target="_blank" rel="noopener">First essay on Brunch (Korean)</a><div class="topic-jump"><a href="https://record17373.tistory.com/84" target="_blank" rel="noopener">Tistory · AI에게 답을 묻기 전에, 문제를 다시 보라</a><a href="https://www.youtube.com/shorts/dyT2tKanC9c" target="_blank" rel="noopener">YouTube Shorts · AI에게 답을 묻기 전에 문제를 다시 보라</a></div>
     </div>
   </div>
 </section>
@@ -216,7 +246,7 @@
     <div>
       <h2>Same material, different questions.<br>Two books, out together</h2>
       <p>Based on the Brunch essays, one e-book covers how to ask and the other how to work. Coming in mid-January 2027 in Korean, KRW 12,000 each, at Kyobo, Youngpoong, YES24, Aladin, Millie’s Library and more.</p>
-      <div class="acts"><button class="btn" type="button" data-book-open>See the two books</button><a class="btn line" href="https://brunch.co.kr/@a2424c82fc944a6/319" target="_blank" rel="noopener">Read the announcement (Korean)</a></div>
+      <div class="acts"><button class="btn" type="button" data-book-open>See the two books</button><a class="btn line" href="https://brunch.co.kr/@a2424c82fc944a6/319" target="_blank" rel="noopener">Read the announcement (Korean)</a></div><div class="topic-jump"><a href="https://record17373.tistory.com/78" target="_blank" rel="noopener">Tistory · Claude 실무 전자책 두 권 소개</a><a href="https://record17373.tistory.com/77" target="_blank" rel="noopener">Tistory · Claude, 지금 나는 이렇게 쓴다</a><a href="https://www.youtube.com/shorts/LFFDV3ub5Es" target="_blank" rel="noopener">YouTube Shorts · 브런치와 홈페이지 링크 안내</a></div>
     </div>
     <ul class="kits">
       <li><h3>E-book: Why the Problem Stays the Same Even with AI</h3><p>The whole series in one volume, from defining the problem to tests, pilots and systems. The last chapter holds the master meta-prompt.</p></li>
@@ -235,7 +265,7 @@
       <li><b class="dur">2 hours</b><div><h3>AI problem-solving team session</h3><p>Practice arranging Claude, ChatGPT, Gemini and Perplexity as a team with roles, using your real work.</p></div><dl><div><dt>For</dt><dd>Practitioners, whole teams</dd></div><div><dt>You get</dt><dd>AI role plan, set of meta-prompts</dd></div></dl></li>
       <li><b class="dur">60 minutes</b><div><h3>Briefing for HR and business leaders</h3><p>How the questions HR asks are changing with AI, and where system design ends and people management begins, through cases.</p></div><dl><div><dt>For</dt><dd>Executives, heads of HR</dd></div><div><dt>You get</dt><dd>Briefing deck, Q&amp;A summary</dd></div></dl></li>
     </ul>
-    <div class="acts"><a class="btn" href="mailto:ailife2060@gmail.com">Email us ailife2060@gmail.com</a><a class="btn line" href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Ask in a Brunch comment</a></div>
+    <div class="acts"><a class="btn" href="mailto:ailife2060@gmail.com">Email us ailife2060@gmail.com</a><a class="btn line" href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Ask in a Brunch comment</a></div><div class="topic-jump"><a href="https://brunch.co.kr/@a2424c82fc944a6/329" target="_blank" rel="noopener">Brunch · 팀장의 AI 도입 90일 실행 워크북</a><a href="https://record17373.tistory.com/64" target="_blank" rel="noopener">Tistory · 복붙만 하면 끝! HR 실무자가 매일 쓰는 ChatGPT 템플릿 7종</a><a href="https://www.youtube.com/shorts/FkE9DjOkzNc" target="_blank" rel="noopener">YouTube Shorts · AI 면접 질문, 그대로 쓰면 안 되는 이유</a></div>
   </div>
 </section>
 
@@ -290,7 +320,7 @@
     <div class="price"><p><b>KRW 3,900</b>a month, Brunch membership</p><a class="btn" href="https://brunch.co.kr/@a2424c82fc944a6/membership?membershipSourceUrl=/@a2424c82fc944a6/167" target="_blank" rel="noopener">Start membership</a><a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener">Read the free essays first</a></div>
     <ul class="chans">
       <li><a href="https://brunch.co.kr/@a2424c82fc944a6" target="_blank" rel="noopener"><b>Essays and series</b>Brunch, the center of every channel</a></li>
-      <li><a href="#shorts"><b>One-minute questions</b>YouTube @davidhan-n4l, TikTok</a></li>
+      <li><a href="#related"><b>One-minute questions</b>YouTube · Brunch · Tistory</a></li>
       <li><div><b>One line a day</b>Threads, Instagram</div></li>
     </ul>
   </div>
@@ -338,5 +368,44 @@
 
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/motion.js" defer></script>
+<script>
+(function(){
+  const box=document.getElementById('related'),today=document.getElementById('todayLink');
+  if(!box||!today)return;
+  const clips=Array.from(box.querySelectorAll('[data-clip]'));
+  function choose(id){
+    const current=clips.find(a=>a.dataset.clip===id);
+    clips.forEach(a=>a.removeAttribute('aria-current'));
+    if(!current)return;
+    current.setAttribute('aria-current','true');
+    current.closest('details').open=true;
+  }
+  function refresh(){choose(today.href.split('/').pop())}
+  new MutationObserver(refresh).observe(today,{attributes:true,attributeFilter:['href']});
+  refresh();
+  for(const key of ['shortsList','player']){
+    const player=document.getElementById(key);
+    if(player)new MutationObserver(records=>{
+      for(const record of records)for(const el of record.addedNodes){
+        if(el.tagName==='IFRAME')choose(new URL(el.src).pathname.split('/').pop());
+      }
+    }).observe(player,{childList:true,subtree:true});
+  }
+  document.addEventListener('click',function(event){
+    const link=event.target.closest('a[href]');
+    if(!link||typeof window.gtag!=='function')return;
+    const channel={'brunch.co.kr':'brunch','record17373.tistory.com':'tistory','www.youtube.com':'youtube'}[link.hostname];
+    if(!channel)return;
+    const group=link.closest('#related details, section[id]');
+    window.gtag('event','resource_click',{resource_channel:channel,resource_section:group?group.id:'footer',resource_language:document.documentElement.lang,resource_id:link.pathname.split('/').pop()});
+  });
+  function deepLink(){
+    const item=document.getElementById(location.hash.slice(1));
+    if(item&&item.matches('#related details'))item.open=true;
+  }
+  window.addEventListener('hashchange',deepLink);
+  deepLink();
+})();
+</script>
 </body>
 </html>
