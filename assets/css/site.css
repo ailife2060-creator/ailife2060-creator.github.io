@@ -386,7 +386,8 @@ main>.about{background:var(--night);color:#fff;overflow:clip}
 .figs li{font-weight:650}
 .bio{display:grid;gap:16px;max-width:46em}
 .bio p{color:var(--onnight)}.bio p b{color:#fff}
-.qrs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px clamp(14px,2vw,28px);margin-top:44px}
+.qrs{display:grid;grid-template-columns:repeat(2,1fr);gap:22px clamp(18px,2vw,28px);margin-top:44px}
+@media(min-width:600px) and (max-width:999px){.qrs{grid-template-columns:repeat(4,1fr)}}
 .qrs p{grid-column:1/-1;color:var(--onnight)}
 .qrs a{text-decoration:none;color:var(--onnight);font-size:15px;line-height:1.6}
 .qrs b{display:block;color:#fff;font:700 18px/1.5 var(--sans)}
@@ -394,9 +395,9 @@ main>.about{background:var(--night);color:#fff;overflow:clip}
 .qrs svg{display:block;width:100%}
 .qrs span::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(120,165,255,.3) 50%,transparent 51%);translate:0 -60%}
 .qrs a:is(:hover,:focus-visible) span{background-color:#fff;color:var(--night);translate:0 -6px}
-@media(prefers-reduced-motion:no-preference){.qrs span::after{animation:scan 5s ease-in-out infinite}.qrs a:nth-of-type(2) span::after{animation-delay:.5s}.qrs a:nth-of-type(3) span::after{animation-delay:1s}}
+@media(prefers-reduced-motion:no-preference){.qrs span::after{animation:scan 5s ease-in-out infinite}.qrs a:nth-of-type(2) span::after{animation-delay:.5s}.qrs a:nth-of-type(3) span::after{animation-delay:1s}.qrs a:nth-of-type(4) span::after{animation-delay:1.5s}}
 @keyframes scan{0%{translate:0 -60%}60%,100%{translate:0 60%}}
-@media(min-width:1000px){.bio-row{display:grid;grid-template-columns:minmax(0,46em) minmax(420px,580px);justify-content:space-between;align-items:center;gap:0 5vw}.qrs{margin:0}.live .bio-row .bio{max-width:none}}
+@media(min-width:1000px){.bio-row{display:grid;grid-template-columns:minmax(0,46em) minmax(420px,580px);justify-content:space-between;align-items:center;gap:0 5vw}.qrs{margin:0;width:100%;max-width:460px;justify-self:end}.live .bio-row .bio{max-width:none}}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 40px;margin-top:clamp(44px,6vw,80px);color:var(--onnight)}
 .vals b{display:block;color:#fff;font:700 21px/1.5 var(--sans)}
 
