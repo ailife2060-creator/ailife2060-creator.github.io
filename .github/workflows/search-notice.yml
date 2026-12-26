@@ -1,0 +1,25 @@
+name: 검색 등록 알림 보내기 (직접 실행할 때만)
+
+on:
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 한글·영문 주소를 IndexNow에 한 번씩 알림
+        env:
+          KEY: 8925a17b0133f7efec8dc39871d50a4c
+        run: |
+          live=$(curl -s --max-time 20 "https://aiwithkorea.com/$KEY.txt")
+          [ "$live" = "$KEY" ] || { echo "확인 파일을 읽지 못함"; exit 1; }
+          fail=0
+          for page in "https://aiwithkorea.com/" "https://aiwithkorea.com/en/"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -G "https://api.indexnow.org/indexnow" --data-urlencode "url=$page" --data-urlencode "key=$KEY")
+            echo "RESULT $page $code"
+            case "$code" in 200|202) ;; *) fail=1 ;; esac
+          done
+          exit $fail
