@@ -11,6 +11,13 @@ function copy(text,ok,bad){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,old);else old();
 }
 
+/* Daily headline list, read as text line by line: a quote mark inside a title can't break it */
+function titles(){
+  var s=all('script:not([src])').filter(function(x){return /\bheadlines\s*=\s*\[/.test(x.textContent)})[0],out=[];
+  if(s)s.textContent.split(/\r?\n/).forEach(function(l){var m=l.match(/^\s*(?:var\s+headlines\s*=\s*\[)?\s*(['"`])(.+)\1\s*,?\s*(?:\]\s*;?)?\s*$/);if(m)out.push(m[2].replace(/\\(['"`\\])/g,'$1').trim())});
+  return out.length>1?out:window.headlines||out;
+}
+
 part('menu',function(){
   var bar=$('bar'),b=$('burger'),nav=$('nav'),last=0,prog=$('prog');
   function set(o){bar.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}
@@ -38,7 +45,7 @@ part('clock',function(){
 });
 
 part('ticker',function(){
-  var el=$('tickerText'),list=window.headlines,i=0;if(!el||!list||!list.length||calm)return;
+  var el=$('tickerText'),list=titles(),i=0;if(!el||!list||!list.length||calm)return;
   setInterval(function(){if(document.hidden)return;i=(i+1)%list.length;el.classList.add('sw');setTimeout(function(){el.textContent=list[i];el.classList.remove('sw')},280)},4600);
 });
 
