@@ -4,57 +4,26 @@
     <title>문제를 다시 보라 — Plain Ops</title>
     <link>https://aiwithkorea.com/</link>
     <atom:link href="https://aiwithkorea.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>AI에게 답을 묻기 전에, 문제를 다시 보라. 27년 인사·총무 실무자의 문제정의 노트. 홈페이지·브런치·티스토리·전자책 소식.</description>
-    <language>ko</language>
-    <lastBuildDate>Mon, 28 Dec 2026 02:00:00 +0900</lastBuildDate>
+    <description>AI에게 답을 묻기 전에, 문제를 다시 보라. 27년 인사·총무 실무자의 문제정의 노트.</description>
+    <language>ko-kr</language>
+    <lastBuildDate>Mon, 28 Dec 2026 02:10:00 +0900</lastBuildDate>
     <item>
-      <title>홈페이지 — 문제를 다시 보라</title>
+      <title>문제를 다시 보라 — 직장인 AI·인사총무·업무 자동화</title>
       <link>https://aiwithkorea.com/</link>
       <guid isPermaLink="true">https://aiwithkorea.com/</guid>
-      <description>AI 소식 레이더와 연재·전자책 안내를 모은 허브.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
+      <author>ailife2060@gmail.com (Plain Ops)</author>
+      <category>AI 업무 활용</category>
+      <description>AI 소식 레이더와 연재·전자책 안내를 모은 홈페이지. 브런치 연재와 전자책 4종으로 연결됩니다.</description>
+      <pubDate>Mon, 28 Dec 2026 02:10:00 +0900</pubDate>
     </item>
     <item>
-      <title>브런치 연재 — AI에게 답을 묻기 전에, 문제를 다시 보라</title>
-      <link>https://brunch.co.kr/@a2424c82fc944a6</link>
-      <guid isPermaLink="true">https://brunch.co.kr/@a2424c82fc944a6</guid>
-      <description>Plain Ops의 브런치 연재. 답보다 질문, 속도보다 방향.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>티스토리 — AI에게 답을 묻기 전에 문제를 다시 보라</title>
-      <link>https://record17373.tistory.com/</link>
-      <guid isPermaLink="true">https://record17373.tistory.com/</guid>
-      <description>검색형 실무 글을 모으는 티스토리.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>전자책 『Claude, 나는 이렇게 쓴다』</title>
-      <link>https://anccc.upaper.kr/content/1237630</link>
-      <guid isPermaLink="true">https://anccc.upaper.kr/content/1237630</guid>
-      <description>무엇을 요청할지, 어떤 조건을 붙일지, 어떤 형태의 답을 원하는지 차례대로 짚는 글쓰기 실전서.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>전자책 『Claude, 나는 이렇게 일한다』</title>
-      <link>https://anccc.upaper.kr/content/1237783</link>
-      <guid isPermaLink="true">https://anccc.upaper.kr/content/1237783</guid>
-      <description>회의록, 보고서 검토, 이메일 등 직장인이 매일 만나는 장면을 하루 업무 순서대로 담은 실무서.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>전자책 『AI가 쓴 보고서는 왜 티가 날까』</title>
-      <link>https://anccc.upaper.kr/content/1238230</link>
-      <guid isPermaLink="true">https://anccc.upaper.kr/content/1238230</guid>
-      <description>AI 초안의 티를 지우고 내 보고서로 만드는 편집 기준.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>전자책 『왜 AI를 써도 문제는 그대로일까』</title>
-      <link>https://anccc.upaper.kr/content/1238351</link>
-      <guid isPermaLink="true">https://anccc.upaper.kr/content/1238351</guid>
-      <description>답은 넘쳐나는데 문제는 그대로인 이유, 문제정의부터 다시 보는 책.</description>
-      <pubDate>Mon, 28 Dec 2026 02:00:00 +0900</pubDate>
+      <title>Plain Ops — English page</title>
+      <link>https://aiwithkorea.com/en/</link>
+      <guid isPermaLink="true">https://aiwithkorea.com/en/</guid>
+      <author>ailife2060@gmail.com (Plain Ops)</author>
+      <category>AI at work</category>
+      <description>English introduction to Plain Ops: problem definition notes for office workers using AI.</description>
+      <pubDate>Mon, 28 Dec 2026 02:10:00 +0900</pubDate>
     </item>
   </channel>
 </rss>
