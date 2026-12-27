@@ -47,7 +47,7 @@
       var n = NOTES[v.id] || {};
       var s = src(v.id, autoplay);
       if (autoplay || player.src !== s) player.src = s;
-      player.title = v.title + " — David Han YouTube Shorts";
+      player.title = v.title + " — Plain Ops YouTube Shorts";
       $("shortsTitle").textContent = v.title;
       $("shortsDesc").textContent = n.desc || cleanDesc(v.description) || DEFAULT_DESC;
       $("shortsUpdated").textContent = i === 0
