@@ -93,6 +93,14 @@ part('shorts',function(){
   function swap(now){var k=new Date(now+KST),t=Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate(),6)-KST;return now<t?t-DAY:t}
   function day(ms){return new Intl.DateTimeFormat(ko?'ko-KR':'en-US',{timeZone:'Asia/Seoul',month:'long',day:'numeric'}).format(new Date(ms))}
   function name(t){return t.replace(/\s*\|.*$/,'').replace(/\s*#\S+/g,'').trim()}
+  /* English titles for the English page. A new Korean Short without one gets a general English line. */
+  var EN={hARCJ6DlRu0:'New Year plans: 3 things to decide before you ask AI','3aeDNE4LQGE':'Leave handovers: 3 things to decide before you ask AI',iAxFdcmv1uQ:'A new hire’s first-week guide: 3 things to decide before you ask AI',x30nA9IQrEk:'Before AI writes your report, decide 3 things: scope, deadline, decision-maker',FkE9DjOkzNc:'Why you shouldn’t use AI interview questions as they are','7q4404PCEa8':'3 things to decide before you ask AI for answers',LKpueLmklnE:'Why AI-written emails feel cold',tuEt66nVmcg:'Why meetings run long',dyT2tKanC9c:'Before you ask AI for answers, look at the problem again',LFFDV3ub5Es:'Where to find the essays and the homepage','0-wQ24zRG4E':'Why AI-written emails feel cold'};
+  function title(v){var n=name(v.title);if(ko||!/[가-힣]/.test(n))return n;return EN[v.id]||(/전에 정할 3가지/.test(n)?'3 things to decide before you ask AI':'Today’s one-minute Short (in Korean)')}
+  function info(v){ // tells search engines about today's video
+    var s=$('ld-video')||document.createElement('script');s.type='application/ld+json';s.id='ld-video';
+    s.textContent=JSON.stringify({'@context':'https://schema.org','@type':'VideoObject',name:title(v),description:title(v)+(ko?'. 매일 오전 6시에 바뀌는 1분 쇼츠.':'. A one-minute Short, new every day at 6 a.m. KST.'),thumbnailUrl:'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg',uploadDate:v.published,embedUrl:'https://www.youtube.com/embed/'+v.id,url:'https://www.youtube.com/shorts/'+v.id,inLanguage:'ko'}).replace(/</g,'\\u003c');
+    if(!s.parentNode)document.head.append(s);
+  }
   function embed(box,id){
     var f=document.createElement('iframe'),ok=false;
     f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1'+(queue.length?'&playlist='+queue.filter(function(q){return q!==id}).join(','):'');
@@ -106,7 +114,7 @@ part('shorts',function(){
     var cut=swap(Date.now()),seen={};
     items=(d.recent||[]).filter(function(v){return /^[\w-]{11}$/.test(v.id)&&(ko?/[가-힣]/.test(v.title):true)&&Date.parse(v.published)<=cut}).sort(function(a,b){return Date.parse(b.published)-Date.parse(a.published)}).filter(function(v){var n=name(v.title);if(seen[n])return false;return seen[n]=1}).slice(0,8);
     if(!items.length)return;queue=items.map(function(v){return v.id});
-    var v=items[0];$('todayTitle').textContent=$('coverTitle').textContent=name(v.title);
+    var v=items[0];$('todayTitle').textContent=$('coverTitle').textContent=title(v);part('video info',function(){info(v)});
     $('todayWhen').textContent=ko?day(cut)+' 오늘의 쇼츠, 매일 오전 6시 교체':'Today’s Short, '+day(cut)+'. New daily at 6 a.m. KST';
     $('todayLink').href='https://www.youtube.com/shorts/'+v.id;
     list.textContent='';
