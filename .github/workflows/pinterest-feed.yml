@@ -1,0 +1,33 @@
+name: 핀터레스트용 새 글 목록 갱신 (매일 06:40 KST)
+
+on:
+  schedule:
+    - cron: "40 21 * * *"   # 06:40 KST, 오늘의 영상 갱신 뒤
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pinterest-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 한글 글꼴 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra
+      - name: 새 글 모으기
+        run: python3 .github/scripts/pinterest_feed.py
+      - name: 변경 시 커밋
+        run: |
+          git add pin
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 핀터레스트용 새 글 목록 갱신 $(TZ=Asia/Seoul date +%F)"
+          git pull --rebase
+          git push
