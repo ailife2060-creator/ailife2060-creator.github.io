@@ -1,6 +1,6 @@
 # Plain Ops
 
-> Plain Ops는 문제정의, 위임, 검수를 다루는 짧은 실무 노트를 게시합니다.
+> Plain Ops는 문제정의, 위임, 검수를 다루는 짧은 실무 노트와 전자책·업무 키트를 게시합니다.
 
 ## 실무 노트
 
@@ -8,6 +8,12 @@
 - [위임](https://aiwithkorea.com/delegation.html): 결과물, 기한, 결정 권한의 범위를 정해 일을 맡기는 방법
 - [검수](https://aiwithkorea.com/review.html): 기준표와 증거로 결과물을 확인하고 판정하는 방법
 
-## 홈
+## 전자책 · 운영 키트
 
+- [실무 AI 활용 전자책 ($12, EPUB+PDF)](https://plainopsstudio.gumroad.com/l/hr-ai-field-notes): 바로 적용하는 AI 질문·검수 실무서
+- [Studio Ops Kit ($39)](https://plainopsstudio.gumroad.com/l/studio-ops-kit): 업무 재설계·프롬프트 운영 키트
+
+## 연재 채널
+
+- [Plain Ops 브런치](https://brunch.co.kr/@a2424c82fc944a6): 무료 연재 294편+
 - [Plain Ops 홈](https://aiwithkorea.com/)
